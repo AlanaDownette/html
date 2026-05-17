@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Light X Gym</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#0d0d0d;
+            color:white;
+        }
+
+        /* Navbar */
+
+        header{
+            width:100%;
+            background:black;
+            padding:20px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:fixed;
+            top:0;
+            z-index:1000;
+            box-shadow:0 2px 10px rgba(255,0,0,0.3);
+        }
+
+        .logo{
+            font-size:32px;
+            font-weight:bold;
+            color:red;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+        }
+
+        nav ul li{
+            margin-left:30px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:red;
+        }
+
+        /* Hero Section */
+
+        .hero{
+            width:100%;
+            height:100vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+            url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1600&auto=format&fit=crop');
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            text-align:center;
+            padding:20px;
+        }
+
+        .hero-content h1{
+            font-size:70px;
+            color:red;
+            margin-bottom:20px;
+        }
+
+        .hero-content p{
+            font-size:22px;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:15px 35px;
+            background:red;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:white;
+            color:red;
+        }
+
+        /* About */
+
+        .about{
+            padding:100px 8%;
+            display:flex;
+            align-items:center;
+            gap:50px;
+            flex-wrap:wrap;
+        }
+
+        .about img{
+            width:500px;
+            border-radius:10px;
+            box-shadow:0 0 20px rgba(255,0,0,0.5);
+        }
+
+        .about-text{
+            flex:1;
+        }
+
+        .about-text h2{
+            color:red;
+            font-size:45px;
+            margin-bottom:20px;
+        }
+
+        .about-text p{
+            line-height:1.8;
+            font-size:18px;
+        }
+
+        /* Features */
+
+        .features{
+            padding:100px 8%;
+            background:#111;
+            text-align:center;
+        }
+
+        .features h2{
+            font-size:45px;
+            color:red;
+            margin-bottom:50px;
+        }
+
+        .feature-boxes{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:30px;
+        }
+
+        .box{
+            background:#1a1a1a;
+            padding:30px;
+            border-radius:10px;
+            transition:0.3s;
+            border:1px solid rgba(255,0,0,0.2);
+        }
+
+        .box:hover{
+            transform:translateY(-10px);
+            box-shadow:0 0 20px rgba(255,0,0,0.5);
+        }
+
+        .box img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        .box h3{
+            color:red;
+            margin-bottom:15px;
+            font-size:28px;
+        }
+
+        .box p{
+            font-size:16px;
+            line-height:1.6;
+        }
+
+        /* Pricing */
+
+        .pricing{
+            padding:100px 8%;
+            text-align:center;
+        }
+
+        .pricing h2{
+            color:red;
+            font-size:45px;
+            margin-bottom:50px;
+        }
+
+        .price-cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#111;
+            padding:40px 20px;
+            border-radius:10px;
+            border:1px solid rgba(255,0,0,0.3);
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:scale(1.05);
+        }
+
+        .card h3{
+            color:red;
+            font-size:30px;
+            margin-bottom:20px;
+        }
+
+        .price{
+            font-size:45px;
+            margin-bottom:20px;
+        }
+
+        .card ul{
+            list-style:none;
+            margin-bottom:30px;
+        }
+
+        .card ul li{
+            margin:15px 0;
+            font-size:18px;
+        }
+
+        /* Contact */
+
+        .contact{
+            padding:100px 8%;
+            background:#111;
+            text-align:center;
+        }
+
+        .contact h2{
+            color:red;
+            font-size:45px;
+            margin-bottom:30px;
+        }
+
+        .contact form{
+            max-width:600px;
+            margin:auto;
+        }
+
+        .contact input,
+        .contact textarea{
+            width:100%;
+            padding:15px;
+            margin:15px 0;
+            border:none;
+            border-radius:5px;
+            background:#1a1a1a;
+            color:white;
+            font-size:16px;
+        }
+
+        .contact textarea{
+            resize:none;
+            height:150px;
+        }
+
+        .contact button{
+            padding:15px 40px;
+            background:red;
+            border:none;
+            color:white;
+            font-size:18px;
+            border-radius:5px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .contact button:hover{
+            background:white;
+            color:red;
+        }
+
+        /* Footer */
+
+        footer{
+            background:black;
+            text-align:center;
+            padding:20px;
+            color:#aaa;
+        }
+
+        /* Responsive */
+
+        @media(max-width:768px){
+
+            header{
+                flex-direction:column;
+            }
+
+            nav ul{
+                margin-top:15px;
+            }
+
+            nav ul li{
+                margin:0 10px;
+            }
+
+            .hero-content h1{
+                font-size:45px;
+            }
+
+            .hero-content p{
+                font-size:18px;
+            }
+
+            .about{
+                flex-direction:column;
+                text-align:center;
+            }
+
+            .about img{
+                width:100%;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+
+    <header>
+        <div class="logo">LIGHT X GYM</div>
+
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>TRANSFORM YOUR BODY</h1>
+            <p>Push Your Limits With Light X Gym</p>
+            <a href="#" class="btn">Join Now</a>
+        </div>
+    </section>
+
+    <!-- About -->
+
+    <section class="about" id="about">
+
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=1200&auto=format&fit=crop" alt="gym">
+
+        <div class="about-text">
+            <h2>About Us</h2>
+
+            <p>
+                Light X Gym is designed to help you achieve your dream physique with
+                expert trainers, modern equipment, and personalized fitness programs.
+                We provide strength training, cardio workouts, weight loss programs,
+                bodybuilding plans, and nutrition guidance to help you stay fit and healthy.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- Features -->
+
+    <section class="features" id="features">
+
+        <h2>Our Features</h2>
+
+        <div class="feature-boxes">
+
+            <div class="box">
+                <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop">
+
+                <h3>Weight Training</h3>
+
+                <p>
+                    Build muscle and increase strength with advanced training equipment.
+                </p>
+            </div>
+
+            <div class="box">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop">
+
+                <h3>Cardio Fitness</h3>
+
+                <p>
+                    Improve stamina and burn calories with intense cardio workouts.
+                </p>
+            </div>
+
+            <div class="box">
+                <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=1200&auto=format&fit=crop">
+
+                <h3>Personal Trainer</h3>
+
+                <p>
+                    Get customized workout plans from professional gym trainers.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Pricing -->
+
+    <section class="pricing" id="pricing">
+
+        <h2>Membership Plans</h2>
+
+        <div class="price-cards">
+
+            <div class="card">
+                <h3>Basic</h3>
+
+                <div class="price">₹999</div>
+
+                <ul>
+                    <li>Gym Access</li>
+                    <li>Basic Equipment</li>
+                    <li>Cardio Section</li>
+                </ul>
+
+                <a href="#" class="btn">Choose Plan</a>
+            </div>
+
+            <div class="card">
+                <h3>Premium</h3>
+
+                <div class="price">₹1999</div>
+
+                <ul>
+                    <li>All Gym Access</li>
+                    <li>Personal Trainer</li>
+                    <li>Diet Plan</li>
+                </ul>
+
+                <a href="#" class="btn">Choose Plan</a>
+            </div>
+
+            <div class="card">
+                <h3>Elite</h3>
+
+                <div class="price">₹2999</div>
+
+                <ul>
+                    <li>VIP Training</li>
+                    <li>Exclusive Classes</li>
+                    <li>Full Nutrition Support</li>
+                </ul>
+
+                <a href="#" class="btn">Choose Plan</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Contact -->
+
+    <section class="contact" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <form>
+
+            <input type="text" placeholder="Enter Your Name">
+
+            <input type="email" placeholder="Enter Your Email">
+
+            <textarea placeholder="Your Message"></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+
+    </section>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>© 2026 Light X Gym | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
